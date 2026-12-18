@@ -67,5 +67,15 @@ jobs:
       - name: Step-5 Referring repo secret
         run: | 
             echo "The secret password is ${{ secrets.APP_PASSWORD }}"
-       
+
+  job3: 
+     name: Environment Variables
+     runs-on: ubuntu-latest
+     steps:
+       -  name: Env variables reference example
+          run: | 
+             echo "The event running this job is ${{ github.event_name }}"
+             echo "The repo is ${{ github.repository }}"
+             echo "The repo owner is ${{ github.repository_owner }}"
+             echo "The action path is ${{ github.action_path }}"
  
