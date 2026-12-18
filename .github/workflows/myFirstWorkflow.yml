@@ -47,7 +47,7 @@ jobs:
           pwd
           ls -lrt
       - name: Step-2 Download single artifacts
-        uses: actions/download-artifact@v7.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
            name: Single-Artifact
       - name: Step-3 Run Post Commands
