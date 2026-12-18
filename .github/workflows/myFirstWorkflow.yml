@@ -4,11 +4,25 @@ on: push
 
 jobs:
   job1:
-    name: Test-Job
+    name: Test-Job-1
     runs-on:
       - ubuntu-latest
     steps:
-      - name: Running single command in test-job
+      - name: Running single command in test-job-1
         run: echo "Hi, this is my first GH workflow"
       - name: Checking os release
         run: cat /etc/os-release
+      - name: Calling sleep command
+        run: sleep 10
+  job2:
+      name: Test-Job-1
+      runs-on:
+        - ubuntu-latest
+      steps:
+        - name: Checking hostname for runner
+          run: hostname
+        - name: Running multiple commands
+          run: |
+            echo "Hi this is Mahesh"
+            echo "Todays date and time is `date`"
+            sleep 20
