@@ -17,7 +17,11 @@ jobs:
       - name: Step-2 Checkout
         uses: actions/checkout@v6.1.0
       - name: Step-3 Runner Name
-        run: hostname
-
+        run: echo `hostname` > myartifact.txt
+      - name: Step-4 Uploading artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+           name: My First Artifact
+           path: ./myartifact.txt 
          
       
