@@ -1,0 +1,3 @@
+name: myFirstWorkflow
+# To trigger on every push changes
+on: push 
