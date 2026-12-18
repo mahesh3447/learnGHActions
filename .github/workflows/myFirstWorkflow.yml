@@ -4,43 +4,20 @@ on: push
 
 jobs:
   job1:
-    name: Test-Job-1
+    name: Test-Job
     runs-on:
       - ubuntu-latest
     steps:
-      - name: Running single command in test-job-1
-        run: echo "Hi, this is my first GH workflow"
-      - name: Checking os release
-        run: cat /etc/os-release
-      - name: Calling sleep command
-        run: sleep 10
-  job2:
-      name: Test-Job-2
-      runs-on:
-        - ubuntu-latest
-      steps:
-        - name: Checking hostname for runner
-          run: hostname
-        - name: Running multiple commands
-          run: |
-            echo "Hi this is Mahesh"
-            echo "Todays date and time is `date`"
-            sleep 20
-  job3: 
-      name: Test-Job-3
-      needs:
-        - job1
-        - job2
-      runs-on: ubuntu-latest
-      steps:
-        - name: Job with single job dependency
-          run: sleep 10
-  job4: 
-      name: Test-Job-4
-      needs: job3
-      runs-on: ubuntu-latest
-      steps:
-        - name: Job with multiple jobs dependency
-          run: sleep 10
+      - name: Step-1 Run Commands
+        run: |
+          pwd
+          ls -lrt
+          uname -a
+          sudo cat /etc/passwd | awk '{print $1}'
+      - name: Step-2 Checkout
+        uses: actions/checkout@v6.1.0
+      - name: Step-3 Runner Name
+        run: hostname
+
          
       
