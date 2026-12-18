@@ -4,7 +4,7 @@ on: push
 
 jobs:
   job1:
-    name: Test-Job
+    name: Upload-Job
     runs-on:
       - ubuntu-latest
     steps:
@@ -23,12 +23,12 @@ jobs:
       - name: Step-4 Uploading single artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
-           name: Single Artifact
+           name: Single-Artifact
            path: ./myartifact.txt       
       - name: Step-5 Uploading directory artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
-           name: Directory Artifact
+           name: Directory-Artifact
            path: build/
       - name: Step-6 Uploading file & directory artifacts
         uses: actions/upload-artifact@v7.0.2
@@ -36,4 +36,22 @@ jobs:
            name: File & Directory Artifact
            path: |
                ./myartifact.txt 
-               build/   
+               build/ 
+  job2:
+    name: Download-Job
+    runs-on:
+      - ubuntu-latest
+    steps:
+      - name: Step-1 Run Pre Commands
+        run: |
+          pwd
+          ls -lrt
+      - name: Step-2 Download single artifacts
+        uses: actions/download-artifact@v7.0.2
+        with:
+           name: Single-Artifact
+      - name: Step-3 Run Post Commands
+        run: |
+          pwd
+          ls -lrt
+          
