@@ -12,16 +12,28 @@ jobs:
         run: |
           pwd
           ls -lrt
-          uname -a
-          sudo cat /etc/passwd | awk '{print $1}'
       - name: Step-2 Checkout
         uses: actions/checkout@v6.1.0
       - name: Step-3 Runner Name
-        run: echo `hostname` > myartifact.txt
-      - name: Step-4 Uploading artifacts
+        run: | 
+           echo `hostname` > myartifact.txt
+           mkdir build
+           echo `pwd' >> build/pwd.txt
+           echo `cat /etc/os-release` >> build/os.txt
+      - name: Step-4 Uploading single artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
-           name: My First Artifact
-           path: ./myartifact.txt 
-         
-      
+           name: Single Artifact
+           path: ./myartifact.txt       
+      - name: Step-5 Uploading directory artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+           name: Directory Artifact
+           path: build/
+      - name: Step-6 Uploading file & directory artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+           name: File & Directory Artifact
+           path: |
+               ./myartifact.txt 
+               build/   
