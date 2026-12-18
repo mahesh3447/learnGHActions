@@ -1,6 +1,11 @@
 name: myFirstWorkflow
 # To trigger on every push changes
-on: push 
+on: push
+
+env:
+  ENV_NAME: production
+  APP_USER: mahesh
+  APP_PORT: 8080
 
 jobs:
   job1:
@@ -55,22 +60,8 @@ jobs:
         run: |
           pwd
           ls -lrt
-  job3:
-    name: Download-Job-Directory
-    needs: job1
-    runs-on:
-      - ubuntu-latest
-    steps:
-      - name: Step-1 Run Pre Commands
+      - name: Step-4 Run environment variables
         run: |
-          pwd
-          ls -lrt
-      - name: Step-2 Download directory artifacts
-        uses: actions/download-artifact@v8.0.2
-        with:
-           name: Directory-Artifact
-      - name: Step-3 Run Post Commands
-        run: |
-          pwd
-          ls -lrt
-          
+            echo "[INFO] This is being run on: $ENV_NAME by user: $APP_USER"
+            echo "[INFO] The app is running on port: $APP_PORT"
+ 
