@@ -64,4 +64,7 @@ jobs:
         run: |
             echo "[INFO] This is being run on: $ENV_NAME by user: $APP_USER"
             echo "[INFO] The app is running on port: $APP_PORT"
+      - name: Step-5: Referring repo secrets
+        run: echo "The secret password is ${{ secrets.APP_PASSWORD }}
+       
  
