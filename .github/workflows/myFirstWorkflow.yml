@@ -1,3 +1,14 @@
 name: myFirstWorkflow
 # To trigger on every push changes
 on: push 
+
+jobs:
+  job1:
+    name: Test-Job
+    runs-on:
+      - ubuntu-latest
+    steps:
+      - name: Running single command in test-job
+        run: echo "Hi, this is my first GH workflow"
+      - name: Checking os release
+        run: cat /etc/os-release
